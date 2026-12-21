@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic-Tac-Toe Arena — Play with Friends</title>
+<meta name="description" content="A colorful online Tic-Tac-Toe arena. Add your photo, challenge a friend and climb the leaderboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Animated colorful background -->
+<div class="bg-gradient" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+  <span class="orb orb-4"></span>
+  <span class="stars"></span>
+</div>
+
+<!-- Sound toggle -->
+<button id="soundToggle" class="sound-toggle" type="button"
+        aria-label="Toggle sound effects" title="Toggle sound effects">
+  <span class="icon-on" aria-hidden="true">&#128266;</span>
+  <span class="icon-off" aria-hidden="true">&#128263;</span>
+</button>
+
+<!-- Background colour cycler -->
+<button id="themeToggle" class="sound-toggle" type="button"
+        aria-label="Change background colour" title="Change background colour">
+  &#127912;
+</button>
+
+<main class="stage">
+
+  <!-- ============================ WELCOME ============================ -->
+  <section id="screen-welcome" class="screen active" aria-label="Welcome">
+    <div class="welcome-card glass">
+      <div class="brand">
+        <span class="brand-xo"><i>X</i><i>O</i></span>
+      </div>
+      <h1 class="title">Tic-Tac-Toe <span class="title-accent">Arena</span></h1>
+      <p class="subtitle">
+        Upload your photo, challenge a friend and let the confetti decide who is
+        the real champion of the grid.
+      </p>
+
+      <ul class="features">
+        <li>&#127909; Play with your own profile photo</li>
+        <li>&#129302; Challenge the computer — Easy to Impossible</li>
+        <li>&#127942; Win the trophy, confetti &amp; glass chime</li>
+        <li>&#128421;&#65039; Smooth on mobile and desktop</li>
+      </ul>
+
+      <button id="startNowBtn" class="btn btn-primary btn-xl" type="button">
+        &#9654; Start Now
+      </button>
+
+      <p class="mini-note" id="backendNote">Connecting to server&hellip;</p>
+    </div>
+  </section>
+
+  <!-- ============================ PLAYER SETUP ============================ -->
+  <section id="screen-setup" class="screen" aria-label="Player setup">
+    <h2 class="section-title">&#128100; Meet the Players</h2>
+    <p class="section-sub">Pick a mode, type your name and add a profile photo.</p>
+
+    <div class="mode-switch" role="group" aria-label="Game mode">
+      <button id="modePvpBtn" class="mode-btn active" type="button">&#128101; 2 Players</button>
+      <button id="modeCpuBtn" class="mode-btn" type="button">&#129302; vs Computer</button>
+    </div>
+
+    <div class="difficulty-row" id="difficultyRow" hidden>
+      <span class="diff-label">&#129302; Computer level:</span>
+      <div class="diff-options" role="group" aria-label="Computer difficulty">
+        <button class="diff-btn" data-diff="easy" type="button">Easy</button>
+        <button class="diff-btn active" data-diff="medium" type="button">Normal</button>
+        <button class="diff-btn" data-diff="hard" type="button">Impossible</button>
+      </div>
+    </div>
+
+    <div class="setup-grid">
+
+      <form class="profile-card glass p1" id="formP1" autocomplete="off">
+        <div class="profile-badge">Player 1</div>
+        <label class="avatar-picker">
+          <input class="photo-input" type="file" accept="image/*" hidden>
+          <img class="avatar-preview" alt="Player 1 photo"
+               src="https://placehold.co/160x160/7c3aed/ffffff/png?text=P1">
+          <span class="avatar-hint">&#128247; Add photo</span>
+        </label>
+        <div class="field">
+          <input class="name-input" type="text" maxlength="50"
+                 placeholder="Player 1 name" required>
+        </div>
+        <div class="picker-mark mark-x">&#10005;</div>
+      </form>
+
+      <div class="vs-badge" aria-hidden="true">VS</div>
+
+      <form class="profile-card glass p2" id="formP2" autocomplete="off">
+        <div class="profile-badge" id="p2Badge">Player 2</div>
+        <label class="avatar-picker">
+          <input class="photo-input" id="p2Photo" type="file" accept="image/*" hidden>
+          <img class="avatar-preview" id="p2Preview" alt="Player 2 photo"
+               src="https://placehold.co/160x160/0ea5e9/ffffff/png?text=P2">
+          <span class="avatar-hint" id="p2Hint">&#128247; Add photo</span>
+        </label>
+        <div class="field">
+          <input class="name-input" id="p2Name" type="text" maxlength="50"
+                 placeholder="Player 2 name" required>
+        </div>
+        <div class="picker-mark mark-o">&#9711;</div>
+      </form>
+    </div>
+
+    <div class="setup-actions">
+      <button id="backWelcomeBtn" class="btn btn-ghost" type="button">&#8592; Back</button>
+      <button id="letsPlayBtn" class="btn btn-primary btn-xl" type="button">
+        &#127918; Let's Play
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================ GAME ============================ -->
+  <section id="screen-game" class="screen" aria-label="Game">
+    <header class="game-header">
+      <button id="quitToSetupBtn" class="btn btn-ghost btn-sm" type="button">&#8592; Players</button>
+      <h2 class="section-title">Tic-Tac-Toe <span class="title-accent">Arena</span></h2>
+      <div class="turn-pill" id="turnPill">
+        <img id="turnAvatar" alt="">
+        <span id="turnText">Player 1's turn</span>
+      </div>
+    </header>
+
+    <div class="scoreboard glass">
+      <div class="score-card" id="scoreP1">
+        <img class="score-avatar" id="scoreAvatarP1" alt="Player 1 photo">
+        <div class="score-name" id="scoreNameP1">Player 1</div>
+        <div class="score-value" id="scoreWinsP1">0</div>
+        <div class="score-label">wins</div>
+      </div>
+      <div class="score-card score-draw">
+        <div class="score-emoji">&#129309;</div>
+        <div class="score-value" id="scoreDraws">0</div>
+        <div class="score-label">draws</div>
+      </div>
+      <div class="score-card" id="scoreP2">
+        <img class="score-avatar" id="scoreAvatarP2" alt="Player 2 photo">
+        <div class="score-name" id="scoreNameP2">Player 2</div>
+        <div class="score-value" id="scoreWinsP2">0</div>
+        <div class="score-label">wins</div>
+      </div>
+    </div>
+
+    <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
+      <button class="cell" data-index="0" type="button" aria-label="Cell 1"></button>
+      <button class="cell" data-index="1" type="button" aria-label="Cell 2"></button>
+      <button class="cell" data-index="2" type="button" aria-label="Cell 3"></button>
+      <button class="cell" data-index="3" type="button" aria-label="Cell 4"></button>
+      <button class="cell" data-index="4" type="button" aria-label="Cell 5"></button>
+      <button class="cell" data-index="5" type="button" aria-label="Cell 6"></button>
+      <button class="cell" data-index="6" type="button" aria-label="Cell 7"></button>
+      <button class="cell" data-index="7" type="button" aria-label="Cell 8"></button>
+      <button class="cell" data-index="8" type="button" aria-label="Cell 9"></button>
+    </div>
+
+    <div class="game-actions">
+      <button id="restartBtn"   class="btn btn-ghost" type="button">&#128260; Restart</button>
+      <button id="newGameBtn"   class="btn btn-primary" type="button">&#10024; New Game</button>
+      <button id="resetScoreBtn" class="btn btn-danger" type="button">&#128500; Reset Score</button>
+    </div>
+
+    <div class="leaderboard glass" id="leaderboard" hidden>
+      <h3 class="lb-title">&#128200; Hall of Fame</h3>
+      <ol class="lb-list" id="lbList"></ol>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ WINNER OVERLAY ============================ -->
+<div class="overlay" id="winnerOverlay" hidden>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="winner-card glass">
+    <div class="trophy">&#127942;</div>
+    <img class="winner-avatar" id="winnerAvatar" alt="Winner photo">
+    <h2 class="winner-title">Congratulations <span id="winnerName">Champion</span>!</h2>
+    <p class="winner-sub" id="winnerSub">You conquered the grid!</p>
+    <div class="winner-actions">
+      <button id="playAgainBtn" class="btn btn-primary" type="button">&#128257; Play Again</button>
+      <button id="winnerCloseBtn" class="btn btn-ghost" type="button">&#10006; Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<script src="js/sound.js"></script>
+<script src="js/confetti.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
